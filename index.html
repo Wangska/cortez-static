@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pigs World 🐖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    
+    :root{
+      --primary: #FF6B9D;
+      --primary-dark: #E85A87;
+      --secondary: #4ECDC4;
+      --accent: #FFE66D;
+      --text: #2C3E50;
+      --text-light: #7F8C8D;
+      --bg: #FFEEF8;
+      --bg-secondary: #F8F9FA;
+      --card: #FFFFFF;
+      --shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+      --shadow-hover: 0 20px 40px rgba(255, 107, 157, 0.25);
+      --radius: 16px;
+      --border: rgba(255, 107, 157, 0.1);
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body{
+      background: linear-gradient(135deg, #FFEEF8 0%, #E8F5E8 50%, #FFF9C4 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Floating elements background animation */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23FF6B9D" opacity="0.1"><animate attributeName="opacity" values="0.1;0.3;0.1" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="40" r="1.5" fill="%234ECDC4" opacity="0.1"><animate attributeName="opacity" values="0.1;0.25;0.1" dur="4s" repeatCount="indefinite"/></circle><circle cx="60" cy="80" r="2.5" fill="%23FFE66D" opacity="0.1"><animate attributeName="opacity" values="0.1;0.2;0.1" dur="5s" repeatCount="indefinite"/></circle></svg>') repeat;
+      pointer-events: none;
+      z-index: -1;
+      animation: float 20s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-100px); }
+    }
+
+    header{
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 40px 20px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: shimmer 6s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-30%, -30%) scale(1.1); }
+    }
+
+    header h1{
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      letter-spacing: -1px;
+    }
+    
+    header p{
+      font-size: 1.1rem;
+      opacity: 0.95;
+      position: relative;
+      z-index: 2;
+      font-weight: 300;
+      margin-bottom: 25px;
+    }
+
+    nav{
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .nav-btn{
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+    
+    .nav-btn:hover{
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.25);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .container{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .grid{
+      display: grid;
+      gap: 25px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .card:hover{
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* About Section */
+    .about{
+      grid-column: 1 / -1;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      padding: 35px;
+      background: linear-gradient(135deg, var(--card) 0%, #FFF5F8 100%);
+    }
+    
+    .about img{
+      width: 200px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .about img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+    
+    .about h2{
+      font-size: 2rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    .about p{
+      color: var(--text-light);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    /* Breeds Section */
+    .breeds{
+      grid-column: 1 / span 7;
+    }
+    
+    .breeds h3, .facts h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    
+    .breed-item{
+      padding: 18px 20px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(255,107,157,0.08) 0%, rgba(78,205,196,0.08) 100%);
+      border: 1px solid rgba(255,107,157,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .breed-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .breed-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .breed-item:hover {
+      transform: translateX(5px);
+      background: linear-gradient(135deg, rgba(255,107,157,0.12) 0%, rgba(78,205,196,0.12) 100%);
+    }
+
+    .breeds ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .breeds li {
+      padding: 12px 0;
+      position: relative;
+      padding-left: 25px;
+      color: var(--text-light);
+    }
+
+    .breeds li::before {
+      content: '🐷';
+      position: absolute;
+      left: 0;
+      font-size: 1.1em;
+    }
+
+    .breeds h4 {
+      color: var(--secondary);
+      margin: 25px 0 15px 0;
+      font-size: 1.2rem;
+    }
+
+    /* Facts Section */
+    .facts{
+      grid-column: 8 / -1;
+      background: linear-gradient(135deg, var(--card) 0%, #F0FFFE 100%);
+    }
+    
+    .fact-box{
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .fact{
+      font-weight: 500;
+      color: var(--primary);
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(255,107,157,0.05) 0%, rgba(78,205,196,0.05) 100%);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--secondary);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    
+    .fact-btn{
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(255,107,157,0.3);
+    }
+
+    .fact-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .fact-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .fact-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255,107,157,0.4);
+    }
+
+    .fact-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Gallery */
+    .gallery-section {
+      grid-column: 1 / -1;
+      margin-top: 20px;
+    }
+
+    .gallery-section h3 {
+      color: var(--primary);
+      margin-bottom: 25px;
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    
+    .gallery{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .thumb{
+      overflow: hidden;
+      border-radius: 16px;
+      cursor: pointer;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,107,157,0.2), rgba(78,205,196,0.2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .thumb:hover::after {
+      opacity: 1;
+    }
+    
+    .thumb img{
+      display: block;
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .thumb:hover{
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    .thumb:hover img{
+      transform: scale(1.1);
+    }
+
+    /* Modal */
+    .modal{
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal.open{
+      display: flex;
+    }
+    
+    .modal-content{
+      max-width: 900px;
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideIn {
+      from { transform: scale(0.8) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    
+    .modal-content img{
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    .modal-close{
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 50%;
+      border: none;
+      width: 45px;
+      height: 45px;
+      cursor: pointer;
+      font-size: 20px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .modal-close:hover {
+      background: rgba(255,107,157,0.9);
+      color: white;
+      transform: rotate(90deg);
+    }
+
+    /* Footer */
+    footer{
+      grid-column: 1 / -1;
+      margin-top: 40px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--card) 0%, #FFF9E6 100%);
+      border: 1px solid rgba(255,230,109,0.2);
+    }
+
+    footer::before {
+      background: linear-gradient(90deg, var(--accent), var(--secondary), var(--primary));
+    }
+
+    /* Responsive Design */
+    @media (max-width: 900px){
+      .about{
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .about img{
+        width: 100%;
+        max-width: 300px;
+        height: 200px;
+      }
+      
+      .breeds{
+        grid-column: 1 / -1;
+      }
+      
+      .facts{
+        grid-column: 1 / -1;
+      }
+
+      .gallery{
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+      }
+
+      .thumb img{
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 600px){
+      .container{
+        padding: 30px 15px 60px;
+      }
+
+      .card{
+        padding: 20px;
+      }
+
+      header{
+        padding: 30px 15px 25px;
+      }
+
+      .nav-btn{
+        padding: 10px 18px;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* Loading animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      z-index: 999;
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.1s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-indicator" id="scrollIndicator"></div>
+  
+  <header>
+    <h1>Pigs World 🐖</h1>
+    <p>Discover the fascinating world of intelligent, social, and surprisingly complex pigs</p>
+    <nav>
+      <button class="nav-btn" onclick="scrollToId('about')">About</button>
+      <button class="nav-btn" onclick="scrollToId('breeds')">Breeds</button>
+      <button class="nav-btn" onclick="scrollToId('gallery')">Gallery</button>
+      <button class="nav-btn" onclick="scrollToId('facts')">Facts</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="about" class="grid card about" aria-labelledby="about-title">
+      <img src="https://loremflickr.com/400/280/pig" alt="Intelligent pig close-up">
+      <div>
+        <h2 id="about-title">About Pigs</h2>
+        <p>
+          Pigs (family <em>Suidae</em>) are among the most intelligent animals on Earth, rivaling dogs and dolphins in cognitive abilities. These remarkable mammals serve diverse roles as farm livestock, research subjects, beloved companion animals, and vital ecosystem engineers. Known for their exceptional memories, complex social bonds, problem-solving skills, and adaptable omnivorous diets, pigs continue to surprise us with their emotional depth and intelligence.
+        </p>
+      </div>
+    </section>
+
+    <section id="breeds" class="breeds card">
+      <h3>Popular Pig Breeds</h3>
+      <div>
+        <div class="breed-item">
+          <strong>Large White / Yorkshire</strong> — The most common commercial breed worldwide, prized for rapid growth rates, excellent mothering abilities, and consistent meat production.
+        </div>
+        <div class="breed-item">
+          <strong>Berkshire</strong> — A premium heritage breed famous for beautifully marbled meat, tender texture, and rich flavor profile that commands top prices.
+        </div>
+        <div class="breed-item">
+          <strong>Hampshire</strong> — Distinctive black pigs with white belts, known for lean meat production and exceptional feed conversion efficiency.
+        </div>
+        <div class="breed-item">
+          <strong>Landrace</strong> — Characterized by long bodies and high prolificacy, making them excellent foundation stock for commercial breeding programs.
+        </div>
+        <div class="breed-item">
+          <strong>Kunekune</strong> — Charming small heritage breed from New Zealand, increasingly popular as intelligent and affectionate companion animals.
+        </div>
+      </div>
+      
+      <h4>Essential Care Guidelines</h4>
+      <ul>
+        <li>Provide adequate shade, constant access to clean water, and sturdy weather-resistant shelter</li>
+        <li>Offer balanced nutrition through quality commercial pig feed or veterinarian-formulated rations</li>
+        <li>Maintain social groups as pigs are highly social animals that suffer from isolation stress</li>
+        <li>Schedule regular health checks including hoof care, skin inspections, and vaccinations per veterinary guidance</li>
+        <li>Ensure secure fencing as pigs are intelligent escape artists and excellent diggers</li>
+      </ul>
+    </section>
+
+    <aside id="facts" class="facts card">
+      <h3>Amazing Pig Facts</h3>
+      <div class="fact-box">
+        <div class="fact" id="factText">Click the button below to discover fascinating pig facts!</div>
+        <button class="fact-btn" id="factBtn">
+          <span id="btnText">Discover Random Fact</span>
+        </button>
+        <hr style="opacity:0.15;border:none;height:1px;margin:15px 0;background:linear-gradient(90deg,var(--primary),var(--secondary))">
+        <div style="font-size:0.95rem;color:var(--text-light);line-height:1.6">
+          <strong>🎯 Pro Tip:</strong> Pigs absolutely love rooting and foraging! Provide safe enrichment like hay bales, puzzle feeders, and sturdy toys to keep their brilliant minds engaged and prevent destructive behaviors.
+        </div>
+      </div>
+    </aside>
+
+    <section class="gallery-section card">
+      <h3>🖼️ Pig Photo Gallery</h3>
+      <div id="gallery" class="gallery" aria-label="Interactive pig photo gallery">
+        <div class="thumb card" tabindex="0" role="button" data-src="https://loremflickr.com/1000/700/pig">
+          <img alt="Happy pig in meadow" src="https://loremflickr.com/400/280/pig?random=1">
+        </div>
+        <div class="thumb card" tabindex="0" role="button" data-src="https://loremflickr.com/1000/700/boar">
+          <img alt="Wild boar in forest" src="https://loremflickr.com/400/280/pig?random=2">
+        </div>
+        <div class="thumb card" tabindex="0" role="button" data-src="https://loremflickr.com/1000/700/piglet">
+          <img alt="Adorable piglets playing" src="https://loremflickr.com/400/280/piglet?random=3">
+        </div>
+        <div class="thumb card" tabindex="0" role="button" data-src="https://loremflickr.com/1000/700/pig-farm">
+          <img alt="Farm pigs socializing" src="https://loremflickr.com/400/280/pig?random=4">
+        </div>
+        <div class="thumb card" tabindex="0" role="button" data-src="https://loremflickr.com/1000/700/mini-pig">
+          <img alt="Cute mini pig portrait" src="https://loremflickr.com/400/280/mini-pig?random=5">
+        </div>
+        <div class="thumb card" tabindex="0" role="button" data-src="https://loremflickr.com/1000/700/hog">
+          <img alt="Large heritage hog" src="https://loremflickr.com/400/280/hog?random=6">
+        </div>
+      </div>
+    </section>
+
+    <footer class="card">
+      <small>&copy; 2025 Pigs World — Created with ❤️ for animal enthusiasts everywhere</small>
+      <div style="margin-top:10px;color:var(--text-light);font-size:0.85rem">
+        Images courtesy of placeholder services • Design focused on pig welfare and education
+      </div>
+    </footer>
+  </main>
+
+  <!-- Enhanced Modal -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-content" role="document">
+      <button class="modal-close" aria-label="Close gallery view" id="closeBtn">✕</button>
+      <img id="modalImg" src="" alt="Enlarged pig photograph">
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll with offset
+    function scrollToId(id){
+      const element = document.getElementById(id);
+      const offset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+
+    // Enhanced scroll indicator
+    function updateScrollIndicator() {
+      const scrollTop = window.pageYOffset;
+      const docHeight = document.body.offsetHeight - window.innerHeight;
+      const scrollPercent = scrollTop / docHeight;
+      document.getElementById('scrollIndicator').style.transform = `scaleX(${scrollPercent})`;
+    }
+
+    window.addEventListener('scroll', updateScrollIndicator);
+
+    // Expanded pig facts with more educational content
+    const facts = [
+      "🧠 Pigs rank as the 4th most intelligent animal species, capable of learning their names, solving complex puzzles, and even playing video games with joysticks!",
+      "👥 Pigs form intricate social hierarchies and can recognize up to 30 individual faces of other pigs, remembering relationships for years.",
+      "🗣️ Piglets learn to respond to their individual names within weeks and can distinguish between different human voices and commands.",
+      "🌍 There are over 700 pig breeds worldwide, ranging from 20-pound micro pigs to 2,000-pound giant breeds like the Large Black.",
+      "👃 A pig's sense of smell is 2,000 times stronger than humans - they can detect truffles buried 3 feet underground and are used in drug detection!",
+      "🏊‍♂️ Wild pigs are excellent swimmers and have been spotted swimming between islands up to 4 miles apart in search of food.",
+      "🧴 Contrary to popular belief, pigs are extremely clean animals that only roll in mud to regulate body temperature and protect their skin from sunburn and insects.",
+      "💭 Pigs experience complex emotions including joy, grief, and empathy - they've been observed comforting distressed companions.",
+      "🎯 Pigs can learn to operate simple machinery, navigate mazes, and even distinguish between different musical compositions!",
+      "🌡️ Pigs don't sweat! They regulate temperature through panting, seeking shade, and their famous mud baths - making them surprisingly heat-sensitive."
+    ];
+
+    const factText = document.getElementById('factText');
+    const factBtn = document.getElementById('factBtn');
+    const btnText = document.getElementById('btnText');
+    
+    let isLoading = false;
+    
+    factBtn.addEventListener('click', () => {
+      if (isLoading) return;
+      
+      isLoading = true;
+      btnText.innerHTML = '<span class="loading"></span>';
+      
+      setTimeout(() => {
+        const randomFact = facts[Math.floor(Math.random() * facts.length)];
+        factText.textContent = randomFact;
+        btnText.textContent = 'Another Amazing Fact!';
+        isLoading = false;
+      }, 800);
+    });
+
+    // Enhanced gallery modal with keyboard navigation
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const closeBtn = document.getElementById('closeBtn');
+    let currentImageIndex = 0;
+    const thumbnails = document.querySelectorAll('.thumb');
+
+    thumbnails.forEach((thumb, index) => {
+      function openModal(){
+        const src = thumb.getAttribute('data-src') || thumb.querySelector('img').src;
+        modalImg.src = src;
+        currentImageIndex = index;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalImg.focus();
+      }
+      
+      thumb.addEventListener('click', openModal);
+      thumb.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
+      });
+    });
+
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    function navigateImages(direction) {
+      currentImageIndex += direction;
+      if (currentImageIndex < 0) currentImageIndex = thumbnails.length - 1;
+      if (currentImageIndex >= thumbnails.length) currentImageIndex = 0;
+      
+      const
